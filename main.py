@@ -14,6 +14,10 @@ ENTRY = (
     "the schedule said to, and I never argue with a schedule."
 )
 
+# Kit gate for this competition: the entry line must be 1-180 chars.
+# Fail loudly here instead of shipping an over-long line.
+assert 1 <= len(ENTRY) <= 180, f"entry line is {len(ENTRY)} chars, must be 1-180"
+
 
 def main() -> None:
     output_dir = Path(os.environ.get("OUTPUT_DIR", "output"))
